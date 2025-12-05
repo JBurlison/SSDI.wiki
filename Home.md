@@ -65,7 +65,7 @@ Install-Package SSDI
 ## Game Server Example
 
 ```csharp
-var container = new DependencyInjectionContainer();
+var container = new DependencyInjectionContainer() { EagerCompilation: true }; \\ EagerCompilation is optional.
 
 container.Configure(c =>
 {
