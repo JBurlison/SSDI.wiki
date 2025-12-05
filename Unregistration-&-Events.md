@@ -2,6 +2,8 @@
 
 SSDI supports dynamic unregistration of services and provides events to hook into the service lifecycle. This enables hot-swapping implementations and plugin systems.
 
+> **Thread Safety:** SSDI is fully thread-safe. All registration, unregistration, and resolution operations can be called concurrently from multiple threads without external synchronization.
+
 ## Unregistering Services
 
 ### Unregister a Single Type
@@ -493,23 +495,7 @@ container.Unregistered += (sender, args) =>
 };
 ```
 
-### 3. Avoid Unregistering During Resolution
-
-```csharp
-// ❌ Dangerous - could cause issues
-void ProcessRequest()
-{
-    container.Unregister<SomeService>();  // While other threads may be resolving
-}
-
-// ✅ Better - coordinate access
-lock (_registrationLock)
-{
-    container.Unregister<SomeService>();
-}
-```
-
-### 4. Clean Up Event Handlers
+### 3. Clean Up Event Handlers
 
 ```csharp
 public class PluginManager : IDisposable

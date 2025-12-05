@@ -8,7 +8,7 @@ Welcome to the SSDI wiki! SSDI is a lightweight, high-performance dependency inj
 - **🎮 Game-Friendly** - No build step, dynamic registration, hot-swapping support
 - **🔧 Simple API** - Fluent configuration, intuitive design
 - **📦 Lightweight** - Minimal footprint, focused feature set
-- **🔒 Thread-Safe** - Built with concurrent collections for multi-threaded environments
+- **🔒 Thread-Safe** - Lock-free resolution path, safe for multi-threaded environments.
 
 ## Quick Start
 
