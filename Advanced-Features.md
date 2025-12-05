@@ -422,40 +422,6 @@ public void UserService_CreateUser_SendsWelcomeEmail()
 }
 ```
 
-## Thread Safety
-
-SSDI uses `ConcurrentDictionary` internally for thread-safe operations:
-
-```csharp
-// Safe to resolve from multiple threads
-Parallel.For(0, 1000, i =>
-{
-    var service = container.Locate<IService>();
-    service.DoWork();
-});
-
-// Safe to register while resolving (though not recommended)
-Task.Run(() => container.Configure(c => c.Export<NewService>()));
-Task.Run(() => container.Locate<ExistingService>());
-```
-
-### Best Practices for Multi-Threading
-
-```csharp
-// ✅ Good - complete registration before use
-container.Configure(c => { /* all registrations */ });
-StartWorkerThreads(); // Then start using
-
-// ⚠️ Okay but not ideal - dynamic registration
-lock (_registrationLock)
-{
-    container.Configure(c => c.Export<DynamicService>());
-}
-
-// ❌ Avoid - unregistering during active use
-// Can cause resolution failures in other threads
-```
-
 ## Lazy Resolution
 
 Defer service creation using `Lazy<T>`:

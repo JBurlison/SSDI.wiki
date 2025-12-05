@@ -10,7 +10,7 @@ This guide will help you get SSDI up and running in your .NET project.
 dotnet add package SSDI
 ```
 
-### Using Package Manager Console
+### Using Package Manager ConsoleRthre
 
 ```powershell
 Install-Package SSDI
